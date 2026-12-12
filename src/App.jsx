@@ -11,73 +11,92 @@ import ProfilePage from './components/ProfilePage';
 import SettingsPage from './components/SettingsPage';
 import WrappedPage from './components/WrappedPage';
 import ContactsPage from './components/ContactsPage';
+import StatusesPage from './components/StatusesPage';
 import ProtectedRoute from './components/ProtectedRoute';
-import './index.css';
+import CallOverlay from './components/CallOverlay';
 
 function AppRoutes() {
   const { currentUser, loading } = useAuth();
 
-  if (loading) return null;
+  if (loading) {
+    return (
+      <div className="app-loading" role="status">
+        <span className="app-loading-spinner" />
+        Loading ChatterBox…
+      </div>
+    );
+  }
 
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={currentUser ? <Navigate to="/chat" replace /> : <LandingPage />}
-      />
-      <Route
-        path="/login"
-        element={currentUser ? <Navigate to="/chat" replace /> : <Login />}
-      />
-      <Route
-        path="/register"
-        element={currentUser ? <Navigate to="/chat" replace /> : <Register />}
-      />
-      <Route
-        path="/chat"
-        element={
-          <ProtectedRoute>
-            <ChatLayout />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/profile"
-        element={
-          <ProtectedRoute>
-            <ProfilePage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/settings"
-        element={
-          <ProtectedRoute>
-            <SettingsPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/wrapped"
-        element={
-          <ProtectedRoute>
-            <WrappedPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/contacts"
-        element={
-          <ProtectedRoute>
-            <ContactsPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="*"
-        element={<Navigate to={currentUser ? '/chat' : '/'} replace />}
-      />
-    </Routes>
+    <>
+      <Routes>
+        <Route
+          path="/"
+          element={currentUser ? <Navigate to="/chat" replace /> : <LandingPage />}
+        />
+        <Route
+          path="/login"
+          element={currentUser ? <Navigate to="/chat" replace /> : <Login />}
+        />
+        <Route
+          path="/register"
+          element={currentUser ? <Navigate to="/chat" replace /> : <Register />}
+        />
+        <Route
+          path="/chat/:conversationId?"
+          element={
+            <ProtectedRoute>
+              <ChatLayout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <SettingsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/wrapped"
+          element={
+            <ProtectedRoute>
+              <WrappedPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/contacts"
+          element={
+            <ProtectedRoute>
+              <ContactsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/statuses"
+          element={
+            <ProtectedRoute>
+              <StatusesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="*"
+          element={<Navigate to={currentUser ? '/chat' : '/'} replace />}
+        />
+      </Routes>
+      <CallOverlay />
+    </>
   );
 }
 

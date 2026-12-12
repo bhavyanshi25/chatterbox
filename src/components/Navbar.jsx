@@ -1,4 +1,4 @@
-import { LogOut, MessageCircle, Settings, Sparkles, Users, Moon, Sun } from 'lucide-react';
+import { LogOut, MessageCircle, Settings, Sparkles, Users, Moon, Sun, CircleDashed } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -11,8 +11,8 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate('/login');
   };
 
@@ -35,6 +35,15 @@ export default function Navbar() {
           title="People"
         >
           <Users size={18} />
+        </button>
+
+        <button
+          className="navbar-icon-btn"
+          onClick={() => navigate('/statuses')}
+          aria-label="Statuses"
+          title="Status & Stories"
+        >
+          <CircleDashed size={18} />
         </button>
 
         <button
