@@ -28,7 +28,7 @@ function playTone({ frequency, duration, type = 'sine', volume = 0.15, delay = 0
 
     oscillator.start(ctx.currentTime + delay);
     oscillator.stop(ctx.currentTime + delay + duration);
-  } catch (e) {
+  } catch {
     // Audio isn't critical to functionality — fail silently if blocked.
   }
 }
