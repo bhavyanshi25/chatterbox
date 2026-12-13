@@ -132,7 +132,7 @@ export function statusesRouter(config, realtime) {
     const status = await Status.findOneAndUpdate(
       { _id: req.params.id, expiresAt: { $gt: new Date() }, 'viewers.user': { $ne: req.user._id } },
       { $push: { viewers: { user: req.user._id } } },
-      { new: true }
+      { returnDocument: 'after' }
     )
       .populate('author', 'name avatar')
       .populate('viewers.user', 'name avatar');

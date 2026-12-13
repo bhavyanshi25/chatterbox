@@ -174,6 +174,8 @@ The repository includes a `render.yaml` Blueprint for a one-service deployment. 
 5. In Render, choose **New > Blueprint** and select the repository. Set `MONGODB_URI` to the Atlas connection string and, if needed, set `MONGODB_DB_NAME` to the exact existing database name (`Chatterbox` by default).
 6. Open the public Render URL. Collaborators do not need MongoDB or Node installed.
 
+If you created a Web Service directly instead of deploying the Blueprint, add `JWT_SECRET` and `MONGODB_URI` in that service's **Environment** settings. Set `JWT_SECRET` to a secure random value of at least 32 characters. The Blueprint generates this secret automatically; a manually created service does not inherit Blueprint environment variables.
+
 Do not use `127.0.0.1` or `localhost` in the deployed `MONGODB_URI`; they refer to the Render server, not your laptop.
 
 The free hosting/database tiers may sleep or be deleted after inactivity. Uploaded files use the host's local disk and are not durable across redeployments or disk resets; use an object-storage provider for permanent image storage.

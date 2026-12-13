@@ -74,7 +74,7 @@ export function pollsRouter(realtime) {
     const updated = await Poll.findOneAndUpdate(
       { _id: poll._id, 'votes.user': { $ne: req.user._id } },
       { $push: { votes: { user: req.user._id, optionIndex } } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!updated) throw badRequest('You have already voted in this poll.');
     const payload = serializePoll(updated, req.user._id);
