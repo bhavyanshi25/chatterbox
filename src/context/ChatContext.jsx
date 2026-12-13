@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react';
 import { io } from 'socket.io-client';
-import { api, ApiError, SESSION_EXPIRED_EVENT } from '../api/client';
+import { API_BASE_URL, api, ApiError, SESSION_EXPIRED_EVENT } from '../api/client';
 import { useAuth } from './AuthContext';
 import { useSettings } from './SettingsContext';
 import { chatReducer, initialChatState } from './chatReducer';
@@ -444,7 +444,9 @@ export function ChatProvider({ children }) {
     if (!myId) return;
     const jobs = jobsRef.current;
     const typingTimers = typingTimersRef.current;
-    const socket = io({ withCredentials: true });
+    const socket = API_BASE_URL
+      ? io(API_BASE_URL, { withCredentials: true })
+      : io({ withCredentials: true });
     socketRef.current = socket;
     const unbindCalls = bindCallSocket(socket);
 

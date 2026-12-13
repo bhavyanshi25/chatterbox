@@ -8,8 +8,13 @@ import { createLocalDiskStorage } from './storage/localDisk.js';
 // Builds the whole backend (HTTP + Socket.IO) without listening, so tests can
 // start it on a random port.
 export async function createServer(config) {
-  await mongoose.connect(config.mongoUri);
-  await mongoose.connection.syncIndexes();
+  await mongoose.connect(
+    config.mongoUri,
+    config.mongoDbName ? { dbName: config.mongoDbName } : {}
+  );
+  await Promise.all(
+    mongoose.connection.modelNames().map((name) => mongoose.connection.model(name).createIndexes())
+  );
 
   const realtime = createRealtime();
   const storage = createLocalDiskStorage(config.uploadDir);

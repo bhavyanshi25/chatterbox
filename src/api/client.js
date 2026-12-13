@@ -1,6 +1,8 @@
 // Small fetch wrapper for the ChatterBox API. Requests are same-origin (Vite
 // proxies /api in dev), so the httpOnly session cookie is sent automatically.
 
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
 export class ApiError extends Error {
   constructor(status, message, details) {
     super(message);
@@ -16,9 +18,9 @@ export const SESSION_EXPIRED_EVENT = 'chatterbox:session-expired';
 async function request(method, path, { body, formData, signal } = {}) {
   let response;
   try {
-    response = await fetch(path, {
+    response = await fetch(`${API_BASE_URL}${path}`, {
       method,
-      credentials: 'same-origin',
+      credentials: 'include',
       signal,
       headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
       body: formData ?? (body !== undefined ? JSON.stringify(body) : undefined),

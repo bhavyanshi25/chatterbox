@@ -34,7 +34,10 @@ if (config.isProduction) {
   process.exit(1);
 }
 
-await mongoose.connect(config.mongoUri);
+await mongoose.connect(
+  config.mongoUri,
+  config.mongoDbName ? { dbName: config.mongoDbName } : {}
+);
 const emails = DEMO_USERS.map((u) => emailFor(u.name));
 
 if (process.argv.includes('--remove')) {

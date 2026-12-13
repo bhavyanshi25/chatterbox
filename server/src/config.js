@@ -26,6 +26,7 @@ export function loadConfig() {
     isTest: nodeEnv === 'test',
     port: Number(process.env.PORT) || 4000,
     mongoUri: required('MONGODB_URI'),
+    mongoDbName: process.env.MONGODB_DB_NAME || 'Chatterbox',
     jwtSecret,
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
     // Comma-separated list of origins allowed to call the API with cookies.

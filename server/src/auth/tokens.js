@@ -23,7 +23,7 @@ export function verifyToken(token, config) {
 export function cookieOptions(config) {
   return {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: config.isProduction ? 'none' : 'lax',
     secure: config.isProduction,
     path: '/',
     maxAge: 7 * 24 * 60 * 60 * 1000,

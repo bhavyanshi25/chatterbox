@@ -112,7 +112,8 @@ cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
 Edit `server/.env` and set at least:
 
 ```ini
-MONGODB_URI=mongodb://127.0.0.1:27017/chatterbox
+MONGODB_URI=mongodb://127.0.0.1:27017/Chatterbox
+MONGODB_DB_NAME=Chatterbox
 JWT_SECRET=<at least 32 random characters>
 ```
 
@@ -122,7 +123,7 @@ Generate a secret with:
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-The server refuses to start if `JWT_SECRET` or `MONGODB_URI` is missing, or if the secret is shorter than 32 characters. Indexes are created automatically on startup.
+The server refuses to start if `JWT_SECRET` or `MONGODB_URI` is missing, or if the secret is shorter than 32 characters. `MONGODB_DB_NAME` defaults to `Chatterbox` and takes precedence over the database name in `MONGODB_URI`. Declared indexes are created automatically on startup without removing indexes managed outside the application.
 
 ---
 
@@ -158,15 +159,36 @@ Open http://localhost:5173 and create an account. On a fresh database, run `npm 
 
 If the API runs somewhere other than `http://localhost:4000` during development, start Vite with `VITE_API_TARGET=http://host:port npm run dev`.
 
+### Deploy the frontend to Vercel
+
+For a separate Vercel frontend and Render API, configure `VITE_API_URL` in Vercel as the Render API's HTTPS origin (for example, `https://your-service.onrender.com`). Set `CLIENT_ORIGIN` in Render to the exact Vercel site origin. Production session cookies use `SameSite=None; Secure` for cross-origin requests. Browsers may restrict third-party cookies between the default Vercel and Render domains; using custom frontend and API hostnames under the same site avoids that restriction.
+
+### Deploy for collaborators
+
+The repository includes a `render.yaml` Blueprint for a one-service deployment. It builds the React frontend and serves it together with the Express API.
+
+1. Create a free MongoDB Atlas cluster and a database user.
+2. In Atlas Network Access, allow `0.0.0.0/0` for the hosted API.
+3. Copy the Atlas connection string and replace `<password>` with the database user's password.
+4. Push this repository to GitHub.
+5. In Render, choose **New > Blueprint** and select the repository. Set `MONGODB_URI` to the Atlas connection string and, if needed, set `MONGODB_DB_NAME` to the exact existing database name (`Chatterbox` by default).
+6. Open the public Render URL. Collaborators do not need MongoDB or Node installed.
+
+Do not use `127.0.0.1` or `localhost` in the deployed `MONGODB_URI`; they refer to the Render server, not your laptop.
+
+The free hosting/database tiers may sleep or be deleted after inactivity. Uploaded files use the host's local disk and are not durable across redeployments or disk resets; use an object-storage provider for permanent image storage.
+
 ---
 
 ## Environment variables
 
-All variables live in `server/.env`; see `server/.env.example`. The frontend has no secrets and needs no configuration.
+Backend variables live in `server/.env`; see `server/.env.example`. The frontend has no secrets. For separate Vercel hosting, set `VITE_API_URL` to the Render API origin at build time.
 
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
-| `MONGODB_URI` | ✅ | — | MongoDB connection string, including the database name |
+| `MONGODB_URI` | ✅ | — | MongoDB connection string |
+| `MONGODB_DB_NAME` | | `Chatterbox` | Exact database name; overrides any database name in `MONGODB_URI` |
+| `VITE_API_URL` | Vercel only | same origin | Backend API origin; set as a Vercel build environment variable |
 | `JWT_SECRET` | ✅ | — | Signs session tokens; at least 32 characters |
 | `JWT_EXPIRES_IN` | | `7d` | Session length |
 | `PORT` | | `4000` | API port |
