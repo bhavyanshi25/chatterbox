@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postinstall": "npm ci --prefix server",
     "lint": "eslint .",
     "preview": "vite preview",
     "dev:server": "npm --prefix server run dev",
