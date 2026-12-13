@@ -1,6 +1,9 @@
-import 'dotenv/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+if (process.env.NODE_ENV !== 'production') {
+  await import('dotenv/config');
+}
 
 const serverRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
