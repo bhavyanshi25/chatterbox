@@ -176,6 +176,8 @@ The repository includes a `render.yaml` Blueprint for a one-service deployment. 
 
 If you created a Web Service directly instead of deploying the Blueprint, add `JWT_SECRET` and `MONGODB_URI` in that service's **Environment** settings. Set `JWT_SECRET` to a secure random value of at least 32 characters. The Blueprint generates this secret automatically; a manually created service does not inherit Blueprint environment variables.
 
+For a manually configured service, set its **Build Command** to `npm install --include=dev && npm run build`; the frontend bundler is a development dependency needed during the build. The `render.yaml` Blueprint already includes development dependencies in its build command.
+
 Do not use `127.0.0.1` or `localhost` in the deployed `MONGODB_URI`; they refer to the Render server, not your laptop.
 
 The free hosting/database tiers may sleep or be deleted after inactivity. Uploaded files use the host's local disk and are not durable across redeployments or disk resets; use an object-storage provider for permanent image storage.
